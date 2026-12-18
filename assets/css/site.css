@@ -416,6 +416,8 @@ p { text-wrap: pretty; }
 .page-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--floor); }
 .page-head .wrap { position: relative; z-index: 1; }
 .page-head h1 { margin-top: var(--s5); max-width: 15ch; }
+.page-head h1.h1-long { max-width: 21ch; font-size: var(--fs-h2); }
+.page-head h1.h1-long em { white-space: nowrap; }
 .page-head h1 em { color: #ffc9b8; }
 .page-head .lead { margin-top: var(--s6); color: #e1e6fb; }
 .page-head .btn-ghost { --b-bd: rgba(244,239,232,.6); }
