@@ -12,7 +12,9 @@
 <meta property="og:url" content="https://desisgnportfolio.vercel.app/index.html">
 <meta property="og:image" content="https://desisgnportfolio.vercel.app/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-light.png" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/img/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -21,7 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
+<header class="site-header on-blue">
   <div class="nav">
     <a class="brand" href="index.html" aria-label="Glory, product designer. Home"><b>Glory</b><span>Product Designer</span></a>
     <nav aria-label="Main">
@@ -146,14 +148,13 @@
   <section id="do" class="sheet paper section do" aria-labelledby="do-title">
     <div class="wrap">
       <div class="sec-head reveal" data-hh>
-        <p class="eyebrow"><span class="num">01</span> Services</p>
-        <h2 id="do-title"><span class="scrib">What I <em>do</em><svg class="ring" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 64C14 22 150 6 320 10S590 24 574 62S446 112 292 110S22 106 40 60"/><path pathLength="1" d="M70 102C210 120 420 118 536 90"/></svg></span></h2>
+        <h2 id="do-title"><span class="scrib">What I <em>do</em><svg class="ring" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M318 7C468 9 594 26 593 62C592 98 462 115 298 114C134 113 7 97 8 61C9 27 128 8 300 8"/></svg></span></h2>
         <p class="muted">Websites, web apps and mobile apps, designed to be used.</p>
       </div>
       <div class="do-cards">
-        <a class="paper-card reveal" href="projects.html?type=web"><div><span class="idx">A</span><span class="name">Web <em>Applications</em></span><p>Customer portals and tools where people book, track, pay and manage things without calling support.</p></div><span class="more">See web apps &nearr;</span></a>
-        <a class="paper-card reveal" style="--d:100ms" href="projects.html?type=website"><div><span class="idx">B</span><span class="name">Web<em>sites</em></span><p>Marketing sites and online shops that say the important thing first and make the next step obvious.</p></div><span class="more">See websites &nearr;</span></a>
-        <a class="paper-card reveal" style="--d:200ms" href="projects.html?type=mobile"><div><span class="idx">C</span><span class="name">Mobile <em>Applications</em></span><p>App flows designed around one task per screen, built for thumbs, small moments and real habits.</p></div><span class="more">See mobile apps &nearr;</span></a>
+        <a class="paper-card reveal" href="projects.html?type=web"><div><span class="name">Web Applications</span><p>Customer portals and tools where people book, track, pay and manage things without calling support.</p></div><span class="more">See web apps &nearr;</span></a>
+        <a class="paper-card reveal" style="--d:100ms" href="projects.html?type=website"><div><span class="name">Websites</span><p>Marketing sites and online shops that say the important thing first and make the next step obvious.</p></div><span class="more">See websites &nearr;</span></a>
+        <a class="paper-card reveal" style="--d:200ms" href="projects.html?type=mobile"><div><span class="name">Mobile Applications</span><p>App flows designed around one task per screen, built for thumbs, small moments and real habits.</p></div><span class="more">See mobile apps &nearr;</span></a>
       </div>
     </div>
   </section>
@@ -163,7 +164,6 @@
       <div class="wrap">
         <div class="hh" data-hh>
           <span class="hh-orn" aria-hidden="true"><i></i><i></i></span>
-          <p class="eyebrow"><span class="num">02</span> Selected work</p>
           <h2 id="work-title"><span class="mask"><span style="--i:0">Three</span></span> <span class="mask"><span style="--i:1">projects,</span></span> <em><span class="mask"><span style="--i:2">three</span></span> <span class="mask"><span style="--i:3">problems.</span></span><svg class="ul" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12C60 4 120 17 180 9S270 11 296 6"/></svg></em></h2>
           <p class="muted">Recent work with the Chayland Design team, from a pool service with its own customer portal to a language app.</p>
         </div>
@@ -174,11 +174,10 @@
     <!-- Case study 1. Replace the image in .media to change the preview. -->
     <a class="feature f-1" href="work/orlandos-oasis.html">
       <div class="copy">
-        <p class="type"><span>01</span><i>/</i><span>Web application</span></p>
         <div>
+          <ul class="tags" aria-label="Scope"><li>Website</li><li>Web app</li><li>Service design</li></ul>
           <h3>Orlando&rsquo;s <em>Oasis</em></h3>
           <p class="desc">Pool care that shows its price up front, plus a customer web app for every visit.</p>
-          <ul class="tags" aria-label="Scope"><li>Website</li><li>Web app</li><li>Service design</li></ul>
         </div>
         <span class="cta">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
@@ -188,11 +187,10 @@
     <!-- Case study 2 -->
     <a class="feature f-2" href="work/chakra-lounge.html">
       <div class="copy">
-        <p class="type"><span>02</span><i>/</i><span>Website design</span></p>
         <div>
+          <ul class="tags" aria-label="Scope"><li>Website redesign</li><li>Content structure</li></ul>
           <h3>Chakra <em>Lounge</em></h3>
           <p class="desc">A calmer, plain-language way into chakra-based self-care, built to grow into an app.</p>
-          <ul class="tags" aria-label="Scope"><li>Website redesign</li><li>Content structure</li></ul>
         </div>
         <span class="cta">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
@@ -202,11 +200,10 @@
     <!-- Case study 3 -->
     <a class="feature f-3" href="work/yaqalbi.html">
       <div class="copy">
-        <p class="type"><span>03</span><i>/</i><span>Website + mobile app design</span></p>
         <div>
+          <ul class="tags" aria-label="Scope"><li>Mobile app</li><li>Website</li><li>Brand system</li></ul>
           <h3>Ya <em>Qalbi</em></h3>
           <p class="desc">A language app that teaches Lebanese Arabic the way families actually speak it.</p>
-          <ul class="tags" aria-label="Scope"><li>Mobile app</li><li>Website</li><li>Brand system</li></ul>
         </div>
         <span class="cta">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
@@ -219,7 +216,6 @@
     <div class="wrap">
       <div class="rail-head reveal">
         <div>
-          <p class="eyebrow"><span class="num">03</span> My projects</p>
           <h2 id="rail-title">More of my work, <em>start to finish.</em></h2>
         </div>
         <div class="rail-tools">
@@ -241,14 +237,6 @@
 </main>
 <footer class="site-footer dark">
   <div class="wrap">
-    <div class="footer-cta reveal">
-      <p class="eyebrow">Have a product in mind?</p>
-      <h2>Let&rsquo;s make it <em>intentional.</em></h2>
-      <div class="btn-row">
-        <a class="btn btn-light" href="contact.html">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="mailto:gloryvherabad@gmail.com">gloryvherabad@gmail.com</a>
-      </div>
-    </div>
     <div class="footer-main">
       <div class="footer-brand">
         <a class="footer-logo" href="index.html" aria-label="Glory, home">Glory</a>
