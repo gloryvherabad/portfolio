@@ -590,3 +590,29 @@ figcaption { font-size: var(--fs-sm); color: var(--on-paper-muted); margin-top: 
 /* reduced motion: content must still appear */
 .no-motion *, .no-motion *::before, .no-motion *::after { transition-duration: 1ms !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* =========================================================
+   CONTACT · page head illustration + form card
+   ========================================================= */
+.contact-head .pet { display: block; width: min(100%, 380px); margin: var(--s7) auto calc(var(--s9) * -1 + 14px); overflow: visible; }
+@media (min-width: 900px) {
+  .contact-head { min-height: 620px; }
+  .contact-head .pet { position: absolute; right: var(--gutter); bottom: 14px; width: min(40vw, 540px); margin: 0; z-index: 1; }
+}
+.js-motion .contact-head .pet:not(.is-in) .part { opacity: 0; transform: translateY(26px); }
+.contact-head .pet .part { transform-box: fill-box; transition: opacity 700ms var(--ease) calc(var(--d, 0ms) + 300ms), transform 1100ms var(--ease) calc(var(--d, 0ms) + 300ms); }
+.contact-head .pet.reveal { opacity: 1; transform: none; }
+.pet .pet-arm { transform-box: view-box; transform-origin: 178px 192px; animation: petting 1.8s ease-in-out infinite; }
+@keyframes petting { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(2.5deg); } }
+.pet .cat-head { transform-box: fill-box; transform-origin: 50% 95%; animation: lean 1.8s ease-in-out infinite; }
+@keyframes lean { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(1deg); } }
+.pet .pet-head { transform-box: fill-box; transform-origin: 50% 100%; animation: tilt 3.6s ease-in-out infinite; }
+@keyframes tilt { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(7deg); } }
+.pet .tail { transform-box: fill-box; transform-origin: 0% 100%; animation: tail 2.6s ease-in-out infinite; }
+.pet .hearts path { transform-box: fill-box; transform-origin: center; opacity: 0; animation: heart 3.6s ease-out infinite 1.6s; }
+.pet .hearts .h2 { animation-delay: 2.8s; }
+@keyframes heart { 0% { opacity: 0; transform: translateY(8px) scale(.6); } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px) scale(1); } }
+
+.contact-grid .form { background: #fff; border-radius: 20px; padding: clamp(1.5rem, 4vw, 3rem); box-shadow: 0 1px 0 rgba(23,21,26,.04), 0 18px 50px -24px rgba(23,21,26,.25); border: 1px solid var(--line); }
+.form-head h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); }
+.form-head p { margin-top: var(--s2); max-width: 44ch; }
