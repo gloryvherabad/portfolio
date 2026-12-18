@@ -20,7 +20,7 @@
   --on-paper-muted: #4f5372;   /* 6.6:1 on paper */
   --orange: #fde900;           /* accent, decorative and large text only */
   --orange-deep: #5330a5;      /* accent text on paper, 5.2:1 */
-  --floor: #ae9aff;
+  --floor: #d8cdba;
   --electric: #2c2fd1;
   --yellow: #fde900;
   --pink: #fc6a94;
@@ -309,9 +309,9 @@ p { text-wrap: pretty; }
 .paper-card .name { display: block; margin-top: var(--s3); font-family: var(--display); font-size: clamp(2.2rem, 3.6vw, 3.25rem); line-height: .98; letter-spacing: -.035em; color: var(--pc-title); }
 .paper-card .name em { font-style: normal; }
 .paper-card p { margin-top: var(--s4); max-width: 34ch; line-height: 1.5; }
-.paper-card .more { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; display: inline-flex; gap: .5rem; padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease), gap .4s var(--ease); }
+.paper-card .more { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; display: inline-flex; gap: .5rem; transition: gap .4s var(--ease); }
 .paper-card:hover, .paper-card:focus-visible { rotate: 0deg; translate: 0 -8px; box-shadow: 0 1px 1px rgba(23, 21, 26, .18), 0 4px 8px rgba(23, 21, 26, .12), 0 30px 40px -22px rgba(23, 21, 26, .5); }
-.paper-card:hover .more, .paper-card:focus-visible .more { background-size: 100% 1px; gap: .9rem; }
+.paper-card:hover .more, .paper-card:focus-visible .more { gap: .9rem; }
 .paper-card:active { scale: .98; }
 .paper-card:focus-visible { outline: 2px solid var(--focus-light); outline-offset: 6px; border-radius: 3px; }
 @media (max-width: 860px) {
