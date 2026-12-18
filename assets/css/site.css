@@ -327,21 +327,14 @@ p { text-wrap: pretty; }
 .works-head { background: var(--paper); padding-block: 0 var(--s8); }
 .works-on-page .works-head { padding-top: var(--section); }
 .hh { text-align: center; display: grid; justify-items: center; gap: calc(var(--s5) * .2); }
-.hh-orn { margin-bottom: var(--s5); }
 .hh h2 { max-width: 14ch; }
 .hh > p { max-width: 46ch; }
-.hh-orn { display: flex; align-items: center; }
-.hh-orn i { display: block; width: 72px; height: 1px; background: var(--cobalt); }
-.hh-orn i:first-child { transform-origin: right; }
-.hh-orn i:last-child { transform-origin: left; }
 .hh h2 .mask { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .1em .2em .02em; margin: -.06em -.1em -.2em -.02em; }
 .hh h2 .mask > span { display: inline-block; transform-origin: 0 100%; }
 .hh h2 em { position: relative; display: inline-block; }
 .hh .ul { position: absolute; left: 0; bottom: -.04em; width: 100%; height: .3em; overflow: visible; pointer-events: none; }
 .hh .ul path { fill: none; stroke: var(--orange); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
 /* entrance, run once when the heading scrolls into view */
-.js-motion .hh:not(.is-in) .hh-orn i { transform: scaleX(0); }
-.js-motion .hh .hh-orn i { transition: transform 1.1s var(--ease) .1s; }
 .js-motion .hh:not(.is-in) h2 .mask > span { transform: translateY(110%) rotate(4deg); filter: blur(6px); opacity: 0; }
 .js-motion .hh h2 .mask > span { transition: transform 1.2s var(--ease) calc(var(--i) * 90ms + 250ms), filter 1.1s var(--ease) calc(var(--i) * 90ms + 250ms), opacity .9s var(--ease) calc(var(--i) * 90ms + 250ms); }
 .js-motion .hh:not(.is-in) .ul path { stroke-dashoffset: 1; }
@@ -629,3 +622,6 @@ figcaption { font-size: var(--fs-sm); color: var(--on-paper-muted); margin-top: 
 .contact-grid .form { background: #fff; border-radius: 20px; padding: clamp(1.5rem, 4vw, 3rem); box-shadow: 0 1px 0 rgba(23,21,26,.04), 0 18px 50px -24px rgba(23,21,26,.25); border: 1px solid var(--line); }
 .form-head h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); }
 .form-head p { margin-top: var(--s2); max-width: 44ch; }
+
+/* rail auto-scroll loop: snapping would fight the slow drift */
+.rail.is-loop { scroll-snap-type: none; }

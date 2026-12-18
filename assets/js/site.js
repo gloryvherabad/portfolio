@@ -159,9 +159,38 @@
     var next = wrapEl.querySelector('[data-rail-next]');
     var bar = wrapEl.querySelector('[data-rail-bar]');
     if (!rail) return;
+    // auto-scroll: a seamless loop made from clones of the cards (skipped for reduced motion)
+    var loop = motionOn() && rail.querySelectorAll('.rail-item').length > 1;
+    var period = 0, pos = 0, last = 0, inView = false, hovering = false, focused = false, holdUntil = 0;
+    var SPEED = 38; // px per second
+    if (loop) {
+      var originals = Array.prototype.slice.call(rail.querySelectorAll('.rail-item'));
+      for (var c = 0; c < 2; c++) originals.forEach(function (it) {
+        var cl = it.cloneNode(true);
+        cl.setAttribute('aria-hidden', 'true'); cl.setAttribute('tabindex', '-1'); cl.classList.add('is-clone');
+        rail.appendChild(cl);
+      });
+      rail.classList.add('is-loop');
+    }
+    function measure() {
+      if (!loop) return;
+      var first = rail.querySelector('.rail-item'), clone = rail.querySelector('.rail-item.is-clone');
+      period = clone.offsetLeft - first.offsetLeft;
+    }
+    function wrapPos() {
+      if (!loop || period <= 0) return;
+      if (rail.scrollLeft >= period) { rail.scrollLeft -= period; pos = rail.scrollLeft; }
+    }
+    function hold(ms) { holdUntil = performance.now() + (ms || 3000); }
     function update() {
       var max = rail.scrollWidth - rail.clientWidth;
       var x = rail.scrollLeft;
+      if (loop && period > 0) {
+        if (prev) prev.disabled = false;
+        if (next) next.disabled = false;
+        if (bar) { var lw = Math.max(0.12, rail.clientWidth / (period + rail.clientWidth)); bar.style.width = (lw * 100) + '%'; bar.style.transform = 'translateX(' + ((x % period) / period) * (1 / lw - 1) * 100 + '%)'; }
+        return;
+      }
       if (prev) prev.disabled = x < 4;
       if (next) next.disabled = x > max - 4;
       if (bar) { var w = Math.max(0.12, rail.clientWidth / rail.scrollWidth); bar.style.width = (w * 100) + '%'; bar.style.transform = 'translateX(' + (max > 0 ? (x / max) * (1 / w - 1) * 100 : 0) + '%)'; }
@@ -169,7 +198,39 @@
     function step(dir) {
       var item = rail.querySelector('.rail-item');
       var amount = item ? item.getBoundingClientRect().width + 24 : rail.clientWidth * 0.8;
+      if (loop) {
+        hold(4000);
+        if (dir < 0 && rail.scrollLeft < amount + 4) rail.scrollLeft += period;
+      }
       rail.scrollBy({ left: dir * amount, behavior: motionOn() ? 'smooth' : 'auto' });
+    }
+    function tick(t) {
+      var dt = last ? Math.min(64, t - last) : 0; last = t;
+      var running = inView && !hovering && !focused && !down && !document.hidden && t > holdUntil;
+      if (running && period > 0) {
+        if (Math.abs(rail.scrollLeft - pos) > 2) pos = rail.scrollLeft; // user moved it
+        pos += SPEED * dt / 1000;
+        if (pos >= period) pos -= period;
+        rail.scrollLeft = pos;
+      } else {
+        pos = rail.scrollLeft;
+      }
+      requestAnimationFrame(tick);
+    }
+    if (loop) {
+      measure();
+      new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }).observe(rail);
+      rail.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+      rail.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hovering = false; });
+      rail.addEventListener('focusin', function () { focused = true; });
+      rail.addEventListener('focusout', function () { focused = false; });
+      rail.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') hold(3000); });
+      rail.addEventListener('touchmove', function () { hold(3000); }, { passive: true });
+      rail.addEventListener('wheel', function () { hold(3000); }, { passive: true });
+      rail.addEventListener('scroll', wrapPos, { passive: true });
+      window.addEventListener('resize', measure);
+      window.addEventListener('load', measure);
+      requestAnimationFrame(tick);
     }
     if (prev) prev.addEventListener('click', function () { step(-1); });
     if (next) next.addEventListener('click', function () { step(1); });
