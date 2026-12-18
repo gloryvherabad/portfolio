@@ -159,6 +159,13 @@ p { text-wrap: pretty; }
 .brand { align-items: center; }
 .brand b { display: block; width: 70px; aspect-ratio: 600 / 257; font-size: 0; color: transparent; background: var(--cobalt); -webkit-mask: url("../img/logo.png") center / contain no-repeat; mask: url("../img/logo.png") center / contain no-repeat; }
 .brand span { font-family: var(--mono); font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--on-paper-muted); }
+.nav, .brand b, .brand span { transition: background var(--t-med), border-color var(--t-med), color var(--t-med); }
+/* over a blue section (hero, page heads): no pill background */
+.on-blue .nav { background: transparent; border-color: transparent; color: var(--paper); --focus: var(--focus-dark); }
+.on-blue .brand b { background: var(--paper); }
+.on-blue .brand span { color: rgba(244,239,232,.72); }
+.on-blue .nav-list a:hover { background: rgba(244,239,232,.14); }
+.on-blue .nav-list a[aria-current] { background: var(--paper); color: var(--ink); }
 .nav-list { display: flex; gap: 2px; }
 .nav-list a { display: block; padding: .5rem 1rem; border-radius: var(--r-pill); text-decoration: none; font-size: var(--fs-sm); font-weight: 500; transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease); }
 .nav-list a:hover { background: var(--paper-2); }
@@ -174,6 +181,9 @@ p { text-wrap: pretty; }
   .nav { padding-left: 16px; }
   .nav-list { display: none; position: absolute; top: calc(100% + 8px); left: 0; min-width: 240px; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 8px; gap: 2px; }
   .nav-list.is-open { display: flex; }
+  .on-blue .nav-list { color: var(--ink); --focus: var(--focus-light); }
+  .on-blue .nav-list a:hover { background: var(--paper-2); }
+  .on-blue .nav-list a[aria-current] { background: var(--ink); color: var(--paper); }
   .nav-list a { padding: .9rem 1rem; font-size: 1.0625rem; }
   .nav-side .btn { display: none; }
   .nav nav { display: contents; }

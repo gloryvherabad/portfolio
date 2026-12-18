@@ -18,6 +18,16 @@
     lastY = y;
   }
 
+  /* header sits on a blue section: drop the pill background */
+  function headerTone() {
+    if (!header) return;
+    var under = document.elementsFromPoint(4, 44).filter(function (el) { return !header.contains(el); })[0];
+    header.classList.toggle('on-blue', !!(under && under.closest('.hero, .page-head')));
+  }
+  headerTone();
+  window.addEventListener('scroll', headerTone, { passive: true });
+  window.addEventListener('resize', headerTone);
+
   /* ---------- mobile menu ---------- */
   var menuBtn = document.querySelector('.menu-btn');
   var menu = document.getElementById('site-menu');
