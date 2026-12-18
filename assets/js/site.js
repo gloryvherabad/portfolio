@@ -6,28 +6,6 @@
   /* ---------- year ---------- */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- motion toggle (WCAG 2.2.2: pause moving content) ---------- */
-  document.querySelectorAll('[data-motion-toggle]').forEach(function (btn) {
-    function sync() {
-      var on = motionOn();
-      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
-      btn.setAttribute('aria-label', on ? 'Pause animations' : 'Play animations');
-      btn.setAttribute('title', on ? 'Pause animations' : 'Play animations');
-    }
-    sync();
-    btn.addEventListener('click', function () {
-      var on = !motionOn();
-      root.classList.toggle('no-motion', !on);
-      if (on) {
-        root.classList.add('js-motion');
-        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
-      }
-      try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {}
-      document.dispatchEvent(new CustomEvent('motionchange', { detail: { on: on } }));
-      sync();
-    });
-  });
-
   /* ---------- header: hide on scroll down, show on scroll up ---------- */
   var header = document.querySelector('.site-header');
   var lastY = window.scrollY;
