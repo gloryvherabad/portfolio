@@ -28,7 +28,17 @@
     <a class="brand" href="../index.html" aria-label="Glory, product designer. Home"><b>Glory</b></a>
     <nav aria-label="Main">
       <ul class="nav-list" id="site-menu">
-        <li><a href="../projects.html" data-nav="projects" aria-current="page">Work</a></li>
+        <li><a href="../index.html" data-nav="home">Home</a></li>
+        <li><a href="../projects.html" data-nav="projects">Work</a></li>
+        <li class="has-sub">
+          <button class="sub-btn is-current" type="button" aria-expanded="false" aria-controls="sub-cases">Case studies <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="sub" id="sub-cases">
+            <li><a href="../work/yaqalbi.html" aria-current="page">Ya Qalbi<span>Mobile app</span></a></li>
+            <li><a href="../work/chakra-lounge.html">Chakra Lounge<span>Website redesign</span></a></li>
+            <li><a href="../work/orlandos-oasis.html">Orlando&rsquo;s Oasis<span>Web app + website</span></a></li>
+            <li><a href="../work/pachamamas.html">Pachamamas<span>E-commerce</span></a></li>
+          </ul>
+        </li>
         <li><a href="../about.html" data-nav="about">About</a></li>
         <li><a href="../contact.html" data-nav="contact">Contact</a></li>
       </ul>

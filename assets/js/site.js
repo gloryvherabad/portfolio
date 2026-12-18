@@ -30,6 +30,16 @@
   window.addEventListener('scroll', headerTone, { passive: true });
   window.addEventListener('resize', headerTone);
 
+  /* ---------- case studies dropdown ---------- */
+  document.querySelectorAll('.has-sub').forEach(function (item) {
+    var btn = item.querySelector('.sub-btn');
+    var set = function (open) { item.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!item.classList.contains('is-open')); });
+    document.addEventListener('click', function (e) { if (!item.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && item.classList.contains('is-open')) { set(false); btn.focus(); } });
+    item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) set(false); });
+  });
+
   /* ---------- mobile menu ---------- */
   var menuBtn = document.querySelector('.menu-btn');
   var menu = document.getElementById('site-menu');
