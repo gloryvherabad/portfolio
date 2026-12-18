@@ -159,7 +159,7 @@ p { text-wrap: pretty; }
   pointer-events: none;
 }
 .site-header > * { pointer-events: auto; }
-.site-header.is-hidden { transform: translateY(-140%); }
+.site-header.is-hidden, .site-header.over-rail { transform: translateY(-140%); }
 .nav { display: flex; align-items: center; gap: var(--s2); background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 5px 5px 5px 18px; position: relative; --focus: var(--focus-light); }
 .brand { display: inline-flex; align-items: baseline; gap: .55rem; text-decoration: none; margin-right: var(--s3); white-space: nowrap; }
 .brand { align-items: center; }

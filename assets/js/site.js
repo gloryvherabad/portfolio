@@ -23,6 +23,10 @@
     if (!header) return;
     var under = document.elementsFromPoint(4, 44).filter(function (el) { return !header.contains(el); })[0];
     header.classList.toggle('on-blue', !!(under && under.closest('.hero, .page-head')));
+    // keep the nav out of the way while the projects rail is under it
+    var overRail = false;
+    document.querySelectorAll('.rail-sec').forEach(function (sec) { var r = sec.getBoundingClientRect(); if (r.top < 84 && r.bottom > 84) overRail = true; });
+    header.classList.toggle('over-rail', overRail && !header.contains(document.activeElement));
   }
   headerTone();
   window.addEventListener('scroll', headerTone, { passive: true });
@@ -124,7 +128,7 @@
           p = Math.max(0, Math.min(1, 1 - d / gap));
         }
         c.style.setProperty('--k', (1 - 0.06 * p).toFixed(4));
-        c.style.setProperty('--dim', (0.22 * p).toFixed(3));
+        c.style.setProperty('--dim', c.classList.contains('f-1') ? (0.22 * p).toFixed(3) : '0');
       });
     };
     var stackSchedule = function () { if (!stackRaf) stackRaf = requestAnimationFrame(stackTick); };
