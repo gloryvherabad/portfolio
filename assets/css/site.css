@@ -289,7 +289,6 @@ p { text-wrap: pretty; }
 .paper-card:nth-child(1) { --pc-r: -1.6deg; }
 .paper-card:nth-child(2) { --pc-bg: #f4aacb; --pc-fg: var(--ink); --pc-title: var(--cobalt); --pc-r: .9deg; translate: 0 18px; }
 .paper-card:nth-child(3) { --pc-bg: #e9e5f3; --pc-fg: var(--ink); --pc-title: var(--cobalt); --pc-r: -.6deg; translate: 0 -6px; }
-.paper-card .idx { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
 .paper-card .name { display: block; margin-top: var(--s3); font-family: var(--display); font-size: clamp(2.2rem, 3.6vw, 3.25rem); line-height: .98; letter-spacing: -.035em; color: var(--pc-title); }
 .paper-card .name em { font-style: normal; }
 .paper-card p { margin-top: var(--s4); max-width: 34ch; line-height: 1.5; }
