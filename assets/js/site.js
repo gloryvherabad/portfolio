@@ -164,34 +164,6 @@
     spyTargets.forEach(function (t) { spy.observe(t); });
   }
 
-  /* ---------- cursor bubble over featured work (decorative, fine pointers) ---------- */
-  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var features = document.querySelectorAll('.feature');
-  if (fine && features.length) {
-    var bubble = document.createElement('div');
-    bubble.className = 'cursor-bubble';
-    bubble.setAttribute('aria-hidden', 'true');
-    bubble.innerHTML = 'View<br>case study';
-    document.body.appendChild(bubble);
-    var bx = 0, by = 0, cx = 0, cy = 0, ticking = false;
-    var follow = function () {
-      cx += (bx - cx) * 0.2; cy += (by - cy) * 0.2;
-      bubble.style.left = cx + 'px'; bubble.style.top = cy + 'px';
-      if (Math.abs(bx - cx) > 0.5 || Math.abs(by - cy) > 0.5) requestAnimationFrame(follow); else ticking = false;
-    };
-    window.addEventListener('pointermove', function (e) {
-      bx = e.clientX; by = e.clientY;
-      if (!motionOn()) { cx = bx; cy = by; }
-      if (!ticking) { ticking = true; requestAnimationFrame(follow); }
-    }, { passive: true });
-    features.forEach(function (c) {
-      var media = c.querySelector('.media');
-      if (!media) return;
-      media.addEventListener('pointerenter', function () { bubble.classList.add('is-on'); });
-      media.addEventListener('pointerleave', function () { bubble.classList.remove('is-on'); });
-    });
-  }
-
   /* ---------- horizontal project rail ---------- */
   document.querySelectorAll('[data-rail-wrap]').forEach(function (wrapEl) {
     var rail = wrapEl.querySelector('[data-rail]');
