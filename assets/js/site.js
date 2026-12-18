@@ -108,6 +108,44 @@
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  /* ---------- selected work: heading entrance, card entrance, stacking ---------- */
+  var hhs = document.querySelectorAll('[data-hh]');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.stack .feature'));
+  if ('IntersectionObserver' in window && motionOn()) {
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io2.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
+    hhs.forEach(function (el) { io2.observe(el); });
+    cards.forEach(function (el) { io2.observe(el); });
+  } else {
+    hhs.forEach(function (el) { el.classList.add('is-in'); });
+    cards.forEach(function (el) { el.classList.add('is-in'); });
+  }
+  if (cards.length > 1) {
+    // each card recedes (smaller, darker) as the next one slides over it
+    var stackWide = window.matchMedia('(min-width: 900px)');
+    var stackRaf = 0;
+    var stackTick = function () {
+      stackRaf = 0;
+      var on = stackWide.matches && motionOn();
+      cards.forEach(function (c, i) {
+        var next = cards[i + 1], p = 0;
+        if (on && next) {
+          var gap = c.offsetHeight + parseFloat(getComputedStyle(c).marginBottom); // distance when apart
+          var d = next.getBoundingClientRect().top - c.getBoundingClientRect().top;
+          p = Math.max(0, Math.min(1, 1 - d / gap));
+        }
+        c.style.setProperty('--k', (1 - 0.06 * p).toFixed(4));
+        c.style.setProperty('--dim', (0.22 * p).toFixed(3));
+      });
+    };
+    var stackSchedule = function () { if (!stackRaf) stackRaf = requestAnimationFrame(stackTick); };
+    window.addEventListener('scroll', stackSchedule, { passive: true });
+    window.addEventListener('resize', stackSchedule);
+    document.addEventListener('motionchange', stackSchedule);
+    stackTick();
+  }
+
   /* ---------- nav: current section on the homepage ---------- */
   var spyTargets = document.querySelectorAll('[data-spy]');
   if (spyTargets.length && 'IntersectionObserver' in window) {
