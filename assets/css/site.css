@@ -164,12 +164,10 @@ p { text-wrap: pretty; }
 .brand { display: inline-flex; align-items: baseline; gap: .55rem; text-decoration: none; margin-right: var(--s3); white-space: nowrap; }
 .brand { align-items: center; }
 .brand b { display: block; width: 70px; aspect-ratio: 600 / 257; font-size: 0; color: transparent; background: var(--cobalt); -webkit-mask: url("../img/logo.png") center / contain no-repeat; mask: url("../img/logo.png") center / contain no-repeat; }
-.brand span { font-family: var(--mono); font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--on-paper-muted); }
-.nav, .brand b, .brand span { transition: background var(--t-med), border-color var(--t-med), color var(--t-med); }
+.nav, .brand b { transition: background var(--t-med), border-color var(--t-med), color var(--t-med); }
 /* over a blue section (hero, page heads): no pill background */
 .on-blue .nav { background: transparent; border-color: transparent; color: var(--paper); --focus: var(--focus-dark); }
 .on-blue .brand b { background: var(--paper); }
-.on-blue .brand span { color: rgba(244,239,232,.72); }
 .on-blue .nav-list a:hover { background: rgba(244,239,232,.14); }
 .on-blue .nav-list a[aria-current] { background: var(--paper); color: var(--ink); }
 .nav-list { display: flex; gap: 2px; }
@@ -182,7 +180,6 @@ p { text-wrap: pretty; }
 .menu-btn { display: none; }
 
 @media (max-width: 760px) {
-  .brand span { display: none; }
   .menu-btn { display: inline-grid; width: 40px; height: 40px; background: var(--ink); color: var(--paper); }
   .menu-btn:hover { background: #1c2260; }
   .nav { padding-left: 16px; }
