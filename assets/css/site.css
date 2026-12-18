@@ -156,7 +156,8 @@ p { text-wrap: pretty; }
 .site-header.is-hidden { transform: translateY(-140%); }
 .nav { display: flex; align-items: center; gap: var(--s2); background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 5px 5px 5px 18px; position: relative; --focus: var(--focus-light); }
 .brand { display: inline-flex; align-items: baseline; gap: .55rem; text-decoration: none; margin-right: var(--s3); white-space: nowrap; }
-.brand b { font-family: var(--display); font-weight: 500; font-size: 1.35rem; letter-spacing: -.02em; }
+.brand { align-items: center; }
+.brand b { display: block; width: 70px; aspect-ratio: 600 / 257; font-size: 0; color: transparent; background: var(--cobalt); -webkit-mask: url("../img/logo.png") center / contain no-repeat; mask: url("../img/logo.png") center / contain no-repeat; }
 .brand span { font-family: var(--mono); font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--on-paper-muted); }
 .nav-list { display: flex; gap: 2px; }
 .nav-list a { display: block; padding: .5rem 1rem; border-radius: var(--r-pill); text-decoration: none; font-size: var(--fs-sm); font-weight: 500; transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease); }
@@ -568,7 +569,7 @@ figcaption { font-size: var(--fs-sm); color: var(--on-paper-muted); margin-top: 
 .footer-cta h2 { margin-top: var(--s4); max-width: 14ch; }
 .footer-cta h2 em { color: #ffc9b8; }
 .footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: var(--s7) var(--s6); padding: var(--s8) 0; border-top: 1px solid var(--line-ink); }
-.footer-logo { font-family: var(--display); font-size: 2.25rem; letter-spacing: -.03em; line-height: 1; text-decoration: none; }
+.footer-logo { display: block; width: 128px; aspect-ratio: 600 / 257; font-size: 0; color: transparent; text-decoration: none; background: #ffc9b8; -webkit-mask: url("../img/logo.png") center / contain no-repeat; mask: url("../img/logo.png") center / contain no-repeat; }
 .footer-brand p { margin-top: var(--s3); max-width: 30ch; color: var(--on-ink-muted); font-size: var(--fs-sm); line-height: 1.5; }
 .footer-icons { display: flex; gap: var(--s1); margin-top: var(--s5); margin-left: -10px; }
 .footer-icons a { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-ctl); transition: color var(--t-fast), background var(--t-fast); }
