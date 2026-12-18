@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact · Glory, Product Designer</title>
 <meta name="description" content="Working on a new product or improving an existing one? Tell Glory what you’re building.">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#0b3fd1">
 <meta property="og:title" content="Contact · Glory, Product Designer">
 <meta property="og:description" content="Working on a new product or improving an existing one? Tell Glory what you’re building.">
 <meta property="og:type" content="website">
@@ -15,44 +15,48 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=DM+Mono:wght@400&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('motion')}catch(e){}var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(s==='off'||(s===null&&r))d.classList.add('no-motion');else d.classList.add('js-motion')})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap nav">
+  <div class="nav">
     <a class="brand" href="index.html" aria-label="Glory, product designer. Home"><b>Glory</b><span>Product Designer</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-list" id="site-menu">
+        <li><a href="index.html#work" data-nav="work">Work</a></li>
+        <li><a href="projects.html" data-nav="projects">Projects</a></li>
+        <li><a href="about.html" data-nav="about">About</a></li>
+        <li><a href="contact.html" data-nav="contact" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
     <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
     </button>
-    <nav aria-label="Main">
-      <ul class="nav-list" id="site-menu">
-        <li><a href="index.html#work">Work</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html" aria-current="page">Contact</a></li>
-      </ul>
-    </nav>
+  </div>
+  <div class="nav-side">
     <button class="icon-btn motion-btn" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause animations" title="Pause animations">
       <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
       <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
     </button>
+    <a class="btn btn-dark btn-sm" href="contact.html">Let&rsquo;s talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-head dark">
+  <section class="page-head">
     <div class="wrap">
       <p class="eyebrow reveal">Contact</p>
-      <h1 class="reveal" style="--d:80ms">Let’s make something <em>better.</em></h1>
-      <p class="lead reveal" style="--d:160ms">Working on a new product or improving one that already exists? Tell me what you’re building. I reply within two business days.</p>
+      <h1 class="reveal" style="--d:80ms">Let&rsquo;s make something <em>better.</em></h1>
+      <p class="lead reveal" style="--d:160ms">Working on a new product or improving one that already exists? Tell me what you&rsquo;re building. I reply within two business days.</p>
     </div>
   </section>
 
   <section class="section paper" aria-labelledby="form-title">
     <div class="wrap contact-grid">
-      <form class="form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-email="hello@yourdomain.com" novalidate>
+      <form class="form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-email="gloryvherabad@gmail.com" novalidate>
         <h2 id="form-title" class="sr-only">Project inquiry form</h2>
         <div class="field">
           <label for="name">Your name</label>
@@ -80,7 +84,7 @@
         </div>
         <div class="field">
           <label for="message">Tell me about the project</label>
-          <p class="hint" id="message-hint">What it is, who it’s for, and your rough timeline.</p>
+          <p class="hint" id="message-hint">What it is, who it&rsquo;s for, and your rough timeline.</p>
           <textarea id="message" name="message" required data-name="message" aria-describedby="message-hint message-error"></textarea>
           <p class="error" id="message-error" aria-live="polite"></p>
         </div>
@@ -91,10 +95,12 @@
 
       <div>
         <p class="eyebrow">Other ways to reach me</p>
-        <ul class="contact-links" style="margin-top:1.5rem">
-          <li><a href="mailto:hello@yourdomain.com">Email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="https://www.linkedin.com/" rel="noopener">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="https://chayland.com/" rel="noopener">Chayland Design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <ul class="contact-links">
+          <li><a href="mailto:gloryvherabad@gmail.com">Email<small>gloryvherabad@gmail.com</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/feed/foryou/" rel="noopener" target="_blank">LinkedIn<small>Let&rsquo;s connect</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://www.instagram.com/gloryvher/" rel="noopener" target="_blank">Instagram<small>@gloryvher</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://dribbble.com/gloryvher" rel="noopener" target="_blank">Dribbble<small>gloryvher</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://chayland.com/" rel="noopener" target="_blank">Chayland Design<small>chayland.com</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
         </ul>
         <p class="muted" style="margin-top:2rem">Based in the Philippines and working with teams across time zones.</p>
       </div>
@@ -103,11 +109,17 @@
 </main>
 <footer class="site-footer dark">
   <div class="wrap">
+    <ul class="footer-social" aria-label="Find me online">
+      <li><a href="https://www.linkedin.com/feed/foryou/" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/gloryvher/" rel="noopener" target="_blank">Instagram</a></li>
+      <li><a href="https://dribbble.com/gloryvher" rel="noopener" target="_blank">Dribbble</a></li>
+      <li><a href="mailto:gloryvherabad@gmail.com">Email</a></li>
+    </ul>
     <div class="footer-bottom">
-      <p>© <span data-year>2026</span> Glory. Product designer at <a class="link" href="https://chayland.com/">Chayland Design</a>.</p>
+      <p>&copy; <span data-year>2026</span> Glory. Product designer at <a class="link" href="https://chayland.com/">Chayland Design</a>.</p>
       <ul>
-        <li><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></li>
-        <li><a href="mailto:hello@yourdomain.com">Email</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="#main">Back to top</a></li>
       </ul>
     </div>
