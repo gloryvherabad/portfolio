@@ -126,7 +126,7 @@
           p = Math.max(0, Math.min(1, 1 - d / gap));
         }
         c.style.setProperty('--k', (1 - 0.06 * p).toFixed(4));
-        c.style.setProperty('--dim', c.classList.contains('f-1') ? (0.22 * p).toFixed(3) : '0');
+        c.style.setProperty('--dim', (0.22 * p).toFixed(3));
       });
     };
     var stackSchedule = function () { if (!stackRaf) stackRaf = requestAnimationFrame(stackTick); };
