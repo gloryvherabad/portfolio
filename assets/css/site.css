@@ -164,11 +164,6 @@ p { text-wrap: pretty; }
 .nav-list a:active { transform: scale(.96); }
 .nav-list a[aria-current] { background: var(--ink); color: var(--paper); }
 .nav-side { display: flex; align-items: center; gap: var(--s2); }
-.motion-btn { background: var(--paper); color: var(--ink); border-color: var(--line); --focus: var(--focus-light); }
-.motion-btn:hover { background: var(--paper-2); }
-.motion-btn .i-play { display: none; }
-.motion-btn[aria-pressed="true"] .i-play { display: block; }
-.motion-btn[aria-pressed="true"] .i-pause { display: none; }
 .menu-btn { display: none; }
 
 @media (max-width: 760px) {
