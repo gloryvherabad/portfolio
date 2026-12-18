@@ -6,17 +6,15 @@
   /* ---------- year ---------- */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- header: hide on scroll down, show on scroll up ---------- */
+  /* ---------- header: only shown at the top of the page ---------- */
   var header = document.querySelector('.site-header');
-  var lastY = window.scrollY;
   function headerScroll() {
-    var y = window.scrollY;
     if (!header) return;
     var menuOpen = document.querySelector('.nav-list.is-open');
-    header.classList.toggle('is-hidden', !menuOpen && y > 500 && y > lastY + 2 && !header.contains(document.activeElement));
-    if (y < lastY - 2) header.classList.remove('is-hidden');
-    lastY = y;
+    header.classList.toggle('is-hidden', !menuOpen && window.scrollY > 80 && !header.contains(document.activeElement));
   }
+  // keyboard users tabbing into a hidden nav bring it back
+  if (header) header.addEventListener('focusin', function () { header.classList.remove('is-hidden', 'over-rail'); });
 
   /* header sits on a blue section: drop the pill background */
   function headerTone() {
