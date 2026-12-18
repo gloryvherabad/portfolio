@@ -567,11 +567,8 @@ figcaption { font-size: var(--fs-sm); color: var(--on-paper-muted); margin-top: 
 /* =========================================================
    FOOTER
    ========================================================= */
-.site-footer { background: var(--ink); color: var(--on-ink); padding-top: var(--s9); position: relative; z-index: 1; }
-.footer-cta { padding-bottom: var(--s9); }
-.footer-cta h2 { margin-top: var(--s4); max-width: 14ch; }
-.footer-cta h2 em { color: #ffc9b8; }
-.footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: var(--s7) var(--s6); padding: var(--s8) 0; border-top: 1px solid var(--line-ink); }
+.site-footer { background: var(--ink); color: var(--on-ink); padding-top: 0; position: relative; z-index: 1; }
+.footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: var(--s7) var(--s6); padding: var(--s9) 0 var(--s8); }
 .footer-logo { display: block; width: 128px; aspect-ratio: 600 / 257; font-size: 0; color: transparent; text-decoration: none; background: #ffc9b8; -webkit-mask: url("../img/logo.png") center / contain no-repeat; mask: url("../img/logo.png") center / contain no-repeat; }
 .footer-brand p { margin-top: var(--s3); max-width: 30ch; color: var(--on-ink-muted); font-size: var(--fs-sm); line-height: 1.5; }
 .footer-icons { display: flex; gap: var(--s1); margin-top: var(--s5); margin-left: -10px; }
