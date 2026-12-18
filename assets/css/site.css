@@ -548,7 +548,7 @@ figcaption { font-size: var(--fs-sm); color: var(--on-paper-muted); margin-top: 
    CONTACT
    ========================================================= */
 .contact-grid { display: grid; gap: var(--s9); }
-@media (min-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 44rem); } }
+@media (min-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 44rem); justify-content: center; } }
 .form { display: grid; gap: var(--s6); }
 .field { display: grid; gap: var(--s2); }
 .field label { font-weight: 500; font-size: var(--fs-sm); }
