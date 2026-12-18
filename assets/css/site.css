@@ -415,9 +415,6 @@ p { text-wrap: pretty; }
 .rail-item .kind { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; color: var(--on-ink-muted); margin-top: var(--s4); display: flex; justify-content: space-between; gap: var(--s3); }
 .rail-item h3 { margin-top: var(--s2); font-size: 1.375rem; }
 .rail-item p { margin-top: var(--s2); color: var(--on-ink-muted); font-size: var(--fs-sm); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.rail-foot { display: flex; align-items: center; gap: var(--s6); margin-top: var(--s6); }
-.rail-progress { flex: 1; height: 2px; background: var(--line-ink); position: relative; border-radius: 2px; overflow: hidden; }
-.rail-progress i { position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: var(--paper); border-radius: 2px; }
 .sample-flag { font-family: var(--mono); font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: var(--r-pill); padding: .05rem .5rem; color: var(--focus-dark); white-space: nowrap; }
 
 /* =========================================================
