@@ -19,7 +19,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
-<script>(function(){var d=document.documentElement;d.classList.add(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'no-motion':'js-motion')})()</script>
+<style>
+  /* About page: label and value rows, same look as the .steps list */
+  .about-rows { border-top: 1px solid var(--line); }
+  .about-rows > div { display: grid; gap: var(--s2) var(--s6); padding: var(--s5) 0; border-bottom: 1px solid var(--line); }
+  .about-rows dt { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; color: var(--on-paper-muted); }
+  .about-rows dd { margin: 0; }
+  .about-rows dd p { color: var(--on-paper-muted); max-width: 54ch; }
+  .about-rows dd strong { font-weight: 500; }
+  @media (min-width: 800px) { .about-rows > div { grid-template-columns: 12rem 1fr; } }
+  .about-intro { display: grid; gap: var(--s5); }
+  .about-intro p { max-width: 60ch; }
+  .about-intro p.lead-in { font-size: 1.25rem; }
+  .about-intro-links { margin-top: var(--s5); }
+  .about-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s3); }
+  .about-list li { position: relative; padding-left: 1.25rem; color: var(--on-paper-muted); max-width: 60ch; }
+  .about-list li::before { content: ""; position: absolute; left: 0; top: .7em; width: .4rem; height: .4rem; border-radius: 50%; background: currentColor; }
+  .about-subhead { font-family: var(--display); font-weight: 400; font-size: 1.5rem; letter-spacing: -.02em; margin: 0 0 var(--s3); }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,8 +70,8 @@
   <section class="page-head">
     <div class="wrap">
       <p class="eyebrow reveal">About</p>
-      <h1 class="reveal h1-long" style="--d:80ms">Helping teams turn complex ideas into products that feel <em>simple to use.</em></h1>
-      <p class="lead reveal" style="--d:160ms">I combine UX strategy, visual design, and problem-solving to build products that work for both people and businesses. I also use AI-assisted development to close the gap between design and code, taking ideas from concept to working product.</p>
+      <h1 class="reveal h1-long" style="--d:80ms">Hi, I&rsquo;m Glory, <em>a Product Designer.</em></h1>
+      <p class="lead reveal" style="--d:160ms">UI/UX &amp; Product Designer in the Philippines, designing intuitive digital experiences that work for people and businesses.</p>
       <div class="btn-row reveal" style="--d:240ms">
         <a class="btn btn-light" href="assets/cv/Glory-CV.pdf" download>Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/feed/foryou/" rel="noopener" target="_blank">Let&rsquo;s connect on LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -62,48 +79,149 @@
     </div>
   </section>
 
-  <section class="section paper" aria-labelledby="process-title">
+  <section class="section paper" aria-labelledby="intro-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2 id="process-title">I start with the problem, <em>not the screen.</em></h2>
+        <h2 id="intro-title">A little <em>about me.</em></h2>
       </div>
-      <ol class="steps">
-        <li class="reveal"><span class="n">01</span><h3>Understand</h3><p>What are we solving, and for whom? I talk to the team, read the reviews and look at what people actually do.</p></li>
-        <li class="reveal"><span class="n">02</span><h3>Simplify</h3><p>I organize the content and remove what doesn&rsquo;t help someone decide or act.</p></li>
-        <li class="reveal"><span class="n">03</span><h3>Design</h3><p>Clear screens, interactions and a visual system that fits the brand, not a template.</p></li>
-        <li class="reveal"><span class="n">04</span><h3>Refine</h3><p>I test, look for friction, and polish spacing, copy and states until nothing feels accidental.</p></li>
-        <li class="reveal"><span class="n">05</span><h3>Build</h3><p>I work with developers, or build it myself with AI, so the shipped product matches the design.</p></li>
-      </ol>
+      <div class="about-intro reveal">
+        <p class="lead-in">Placeholder introduction paragraph. Describe who you are, what you care about and the kind of work you do best.</p>
+        <p>Placeholder paragraph about your background, where you started and how your path led to product design.</p>
+        <p>Placeholder paragraph about how you approach your work today, including how you use AI and how you work with developers.</p>
+        <p>Placeholder paragraph about your goal, for example building products that work well for people, not just faster ones.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section dark" aria-labelledby="desk-title">
+  <section class="section dark" aria-labelledby="working-title">
     <div class="wrap">
-      <div class="sec-head split reveal">
+      <div class="sec-head reveal">
+        <h2 id="working-title">What I&rsquo;m <em>working on.</em></h2>
+      </div>
+      <dl class="about-rows reveal">
         <div>
-          <h2 id="desk-title">Things you&rsquo;ll find <em>nearby.</em></h2>
+          <dt>Placeholder project</dt>
+          <dd><p><strong>Project name.</strong> Placeholder sentence describing what this project does and what you designed.</p></dd>
         </div>
         <div>
-          <p class="muted">Drag the things around. On a keyboard, tab to one and use the arrow keys.</p>
-          <button class="btn btn-ghost" type="button" data-desk-reset style="margin-top:1rem">Tidy up the desk</button>
+          <dt>Placeholder project</dt>
+          <dd><p><strong>Project name.</strong> Placeholder sentence describing what this project does and what you designed.</p></dd>
+        </div>
+        <div>
+          <dt>Placeholder project</dt>
+          <dd><p><strong>Project name.</strong> Placeholder sentence describing what this project does and what you designed.</p></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section paper" aria-labelledby="beyond-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="beyond-title">Beyond the <em>UI.</em></h2>
+      </div>
+      <div class="about-intro reveal">
+        <p><strong>Design systems.</strong> Placeholder paragraph about a system, tool or process you built or care about.</p>
+        <p><strong>Side projects.</strong> Placeholder paragraph about something you make outside of client work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="how-title">How I <em>work.</em></h2>
+      </div>
+      <ul class="about-list reveal">
+        <li>Placeholder principle about starting with the problem.</li>
+        <li>Placeholder principle about keeping things clear for both designers and developers.</li>
+        <li>Placeholder principle about testing and learning from real use.</li>
+        <li>Placeholder principle about choosing clarity over volume.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="skills-title">Stacks and <em>skills.</em></h2>
+      </div>
+      <dl class="about-rows reveal">
+        <div>
+          <dt>Design</dt>
+          <dd><p><strong>Figma, FigJam, Placeholder tool</strong></p></dd>
+        </div>
+        <div>
+          <dt>Code</dt>
+          <dd><p><strong>HTML, CSS, JavaScript, Placeholder tool</strong></p></dd>
+        </div>
+        <div>
+          <dt>Planning</dt>
+          <dd><p><strong>Notion, Placeholder tool</strong></p></dd>
+        </div>
+        <div>
+          <dt>AI</dt>
+          <dd><p><strong>Claude, Claude Code, Placeholder tool</strong></p></dd>
+        </div>
+      </dl>
+      <div class="about-intro reveal" style="margin-top:var(--s8)">
+        <div>
+          <h3 class="about-subhead">Hard skills</h3>
+          <ul class="about-list">
+            <li>UI design</li>
+            <li>Information architecture</li>
+            <li>Design systems</li>
+            <li>User research and testing</li>
+            <li>Responsive design</li>
+            <li>Rapid prototyping</li>
+            <li>Turning design into code</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="about-subhead">Soft skills</h3>
+          <ul class="about-list">
+            <li>Communication</li>
+            <li>Empathy</li>
+            <li>Collaboration</li>
+            <li>Problem solving</li>
+            <li>Adaptability</li>
+            <li>Receptiveness to feedback</li>
+          </ul>
         </div>
       </div>
-      <div class="desk reveal" role="group" aria-label="Draggable desk items, decorative">
-        <button type="button" class="sticker item" style="--w:96" data-fx="0.03" data-fy="0.06" data-rot="-8" aria-label="Iced matcha. Use arrow keys to move."><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#f4efe8"/><circle cx="50" cy="50" r="40" fill="#e6efdb"/><circle cx="50" cy="50" r="36" fill="#9cc572"/><g fill="#ffffff" fill-opacity=".55"><rect x="27" y="30" width="19" height="19" rx="5" transform="rotate(-14 36 40)"/><rect x="52" y="54" width="20" height="18" rx="5" transform="rotate(12 62 63)"/><rect x="34" y="58" width="15" height="15" rx="4" transform="rotate(20 41 65)"/><rect x="56" y="28" width="14" height="14" rx="4" transform="rotate(8 63 35)"/></g><path d="M50 50 L82 16" stroke="#ff8fb1" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="4.5" fill="#d9658a"/><path d="M20 38 A32 32 0 0 1 36 20" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button>
-        <button type="button" class="sticker item" style="--w:170" data-fx="0.2" data-fy="0.04" data-rot="4" aria-label="Laptop. Use arrow keys to move."><svg viewBox="0 0 170 124"><rect x="2" y="2" width="166" height="66" rx="7" fill="#cfcac2"/><rect x="9" y="8" width="152" height="54" rx="3" fill="#17151a"/><rect x="16" y="15" width="64" height="40" rx="3" fill="#0b3fd1"/><rect x="22" y="22" width="30" height="5" rx="2" fill="#f4efe8"/><rect x="22" y="31" width="44" height="3" rx="1.5" fill="#fff" fill-opacity=".5"/><rect x="22" y="38" width="38" height="3" rx="1.5" fill="#fff" fill-opacity=".5"/><rect x="88" y="15" width="64" height="18" rx="3" fill="#2d2b33"/><rect x="88" y="37" width="30" height="18" rx="3" fill="#ff4a1c"/><rect x="122" y="37" width="30" height="18" rx="3" fill="#2d2b33"/><rect x="2" y="68" width="166" height="54" rx="7" fill="#dcd7cf"/><rect x="12.0" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="23.8" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="35.6" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="47.4" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="59.2" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="71.0" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="82.8" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="94.6" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="106.4" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="118.2" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="130.0" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="141.8" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="153.6" y="74.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="12.0" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="23.8" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="35.6" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="47.4" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="59.2" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="71.0" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="82.8" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="94.6" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="106.4" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="118.2" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="130.0" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="141.8" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="153.6" y="82.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="12.0" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="23.8" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="35.6" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="47.4" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="59.2" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="71.0" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="82.8" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="94.6" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="106.4" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="118.2" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="130.0" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="141.8" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="153.6" y="90.0" width="10.2" height="6.4" rx="1.5" fill="#b9b3a9"/><rect x="30" y="106" width="86" height="6" rx="2" fill="#b9b3a9"/></svg></button>
-        <button type="button" class="sticker item" style="--w:200" data-fx="0.44" data-fy="0.08" data-rot="-3" aria-label="Keyboard. Use arrow keys to move."><svg viewBox="0 0 210 78"><rect x="2" y="2" width="206" height="74" rx="9" fill="#2a2830"/><rect x="9.0" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="22.8" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="36.6" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="50.4" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="64.2" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="78.0" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="91.8" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="105.6" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="119.4" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="133.2" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="147.0" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="160.8" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="174.6" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="188.4" y="9.0" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="9.0" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="22.8" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="36.6" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="50.4" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="64.2" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="78.0" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="91.8" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="105.6" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="119.4" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="133.2" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="147.0" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="160.8" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="174.6" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="188.4" y="21.2" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="9.0" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="22.8" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="36.6" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="50.4" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="64.2" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="78.0" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="91.8" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="105.6" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="119.4" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="133.2" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="147.0" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="160.8" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="174.6" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="188.4" y="33.4" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="9.0" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="22.8" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="36.6" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="50.4" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="64.2" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="78.0" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="91.8" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="105.6" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="119.4" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="133.2" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="147.0" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="160.8" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="174.6" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="188.4" y="45.6" width="11.6" height="10" rx="2" fill="#ebe6dd"/><rect x="52" y="58" width="104" height="10" rx="2" fill="#ebe6dd"/><rect x="9" y="58" width="38" height="10" rx="2" fill="#ebe6dd"/><rect x="161" y="58" width="40" height="10" rx="2" fill="#ebe6dd"/><rect x="9" y="9" width="11.6" height="10" rx="2" fill="#ff4a1c"/></svg></button>
-        <button type="button" class="sticker item" style="--w:58" data-fx="0.7" data-fy="0.03" data-rot="12" aria-label="Phone. Use arrow keys to move."><svg viewBox="0 0 58 112"><rect x="2" y="2" width="54" height="108" rx="10" fill="#17151a"/><rect x="5" y="5" width="48" height="102" rx="8" fill="#3b3a63"/><rect x="19" y="9" width="20" height="6" rx="3" fill="#17151a"/><rect x="10" y="22" width="38" height="16" rx="4" fill="#fff" fill-opacity=".92"/><rect x="10.0" y="46.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="26.0" y="46.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="42.0" y="46.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="10.0" y="62.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="26.0" y="62.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="42.0" y="62.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="10.0" y="78.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="26.0" y="78.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="42.0" y="78.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="10.0" y="94.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="26.0" y="94.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="42.0" y="94.0" width="10.5" height="10.5" rx="3" fill="#ffc9b8"/><rect x="10" y="46" width="10.5" height="10.5" rx="3" fill="#ff4a1c"/><rect x="26.5" y="62.5" width="10.5" height="10.5" rx="3" fill="#b9d89a"/><rect x="43" y="79" width="10" height="10.5" rx="3" fill="#7fa8ff" transform="translate(-5,0)"/><rect x="19" y="100" width="20" height="2.5" rx="1.2" fill="#fff" fill-opacity=".6"/></svg></button>
-        <button type="button" class="sticker item" style="--w:58" data-fx="0.88" data-fy="0.1" data-rot="-10" aria-label="Mouse. Use arrow keys to move."><svg viewBox="0 0 60 92"><rect x="3" y="3" width="54" height="86" rx="27" fill="#f4efe8" stroke="#bdb6ab" stroke-width="2"/><path d="M3 38 H57 M30 3 V38" stroke="#bdb6ab" stroke-width="2" fill="none"/><rect x="26" y="14" width="8" height="16" rx="4" fill="#ff4a1c"/></svg></button>
-        <button type="button" class="sticker item" style="--w:150" data-fx="0.06" data-fy="0.42" data-rot="3" aria-label="Cat sitting on a loaf. Use arrow keys to move."><svg viewBox="0 0 150 112"><rect x="2" y="26" width="146" height="84" rx="38" fill="#c98a3f"/><rect x="2" y="26" width="146" height="84" rx="38" fill="none" stroke="#a36a26" stroke-width="3"/><g stroke="#f4e3b8" stroke-width="3.5" stroke-linecap="round"><path d="M34 36 L50 56"/><path d="M66 32 L80 56"/><path d="M100 36 L112 56"/><path d="M124 46 L134 62"/></g><ellipse cx="78" cy="66" rx="42" ry="24" fill="#f09a3a"/><g stroke="#d77f1f" stroke-width="3" stroke-linecap="round"><path d="M52 60 L62 66"/><path d="M60 80 L72 78"/><path d="M96 58 L88 66"/></g><path d="M112 86 C130 84 140 74 136 62" stroke="#f09a3a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M46 26 L50 4 L66 18 Z M104 26 L100 4 L84 18 Z" fill="#f09a3a"/><path d="M52 20 L53 11 L59 17 Z M98 20 L97 11 L91 17 Z" fill="#ffb4a2"/><ellipse cx="75" cy="30" rx="32" ry="24" fill="#f09a3a"/><path d="M75 12 L75 22 M67 14 L69 21 M83 14 L81 21" stroke="#d77f1f" stroke-width="3" stroke-linecap="round"/><path d="M60 31 Q65 35 70 31 M80 31 Q85 35 90 31" stroke="#17151a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M72 38 L78 38 L75 42 Z" fill="#e0607a"/><ellipse cx="57" cy="39" rx="4" ry="2.6" fill="#ffb4a2"/><ellipse cx="93" cy="39" rx="4" ry="2.6" fill="#ffb4a2"/></svg></button>
-        <button type="button" class="sticker item" style="--w:92" data-fx="0.3" data-fy="0.4" data-rot="-9" aria-label="Notebook. Use arrow keys to move."><svg viewBox="0 0 92 122"><rect x="2" y="2" width="88" height="118" rx="8" fill="#0b3fd1"/><rect x="2" y="2" width="14" height="118" rx="6" fill="#0a2f9a"/><rect x="64" y="2" width="9" height="118" fill="#ff4a1c"/><rect x="28" y="20" width="30" height="20" rx="3" fill="#f4efe8"/><path d="M33 28 H53 M33 34 H46" stroke="#17151a" stroke-width="2" stroke-linecap="round"/><g stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"><path d="M22 12 V16 M22 28 V32 M22 44 V48 M22 60 V64 M22 76 V80 M22 92 V96 M22 108 V112"/></g></svg></button>
-        <button type="button" class="sticker item" style="--w:112" data-fx="0.5" data-fy="0.46" data-rot="7" aria-label="Wallet. Use arrow keys to move."><svg viewBox="0 0 110 84"><rect x="12" y="2" width="64" height="30" rx="5" fill="#ffc9b8" transform="rotate(-8 44 17)"/><rect x="26" y="0" width="64" height="30" rx="5" fill="#0b3fd1" transform="rotate(5 58 15)"/><rect x="2" y="14" width="106" height="68" rx="10" fill="#8a5a3a"/><rect x="2" y="14" width="106" height="68" rx="10" fill="none" stroke="#6e4528" stroke-width="2"/><rect x="8" y="20" width="94" height="56" rx="6" fill="none" stroke="#d9b48a" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M2 36 H108" stroke="#6e4528" stroke-width="2"/><rect x="82" y="40" width="26" height="22" rx="6" fill="#6e4528"/><circle cx="95" cy="51" r="4" fill="#d9a441"/></svg></button>
-        <button type="button" class="sticker item" style="--w:124" data-fx="0.69" data-fy="0.38" data-rot="-5" aria-label="Coffee. Use arrow keys to move."><svg viewBox="0 0 130 104"><circle cx="52" cy="52" r="48" fill="#ffc9b8"/><path d="M96 34 H112 Q124 34 124 48 Q124 62 112 62 H96" stroke="#f4efe8" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(-6 0)"/><circle cx="52" cy="52" r="40" fill="#f4efe8"/><circle cx="52" cy="52" r="33" fill="#6b4226"/><path d="M52 66 C34 54 38 40 46 40 C50 40 52 44 52 44 C52 44 54 40 58 40 C66 40 70 54 52 66 Z" fill="#e9cfa5"/></svg></button>
-        <button type="button" class="sticker item" style="--w:92" data-fx="0.92" data-fy="0.45" data-rot="10" aria-label="Martini. Use arrow keys to move."><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#ffffff" fill-opacity=".85"/><circle cx="50" cy="50" r="46" fill="none" stroke="#bfd4de" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="#dcecf2"/><circle cx="50" cy="50" r="30" fill="#c9e1ea"/><path d="M22 70 L84 26" stroke="#8a5a3a" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="58" r="8" fill="#7ba05b"/><circle cx="40" cy="58" r="3.4" fill="#ff4a1c"/><circle cx="84" cy="26" r="3.5" fill="#ff4a1c"/><path d="M16 38 A36 36 0 0 1 34 17" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></button>
-        <button type="button" class="sticker item" style="--w:150" data-fx="0.03" data-fy="0.88" data-rot="-14" aria-label="Pen. Use arrow keys to move."><svg viewBox="0 0 150 22"><rect x="2" y="4" width="100" height="14" rx="7" fill="#ff4a1c"/><rect x="14" y="4" width="46" height="4" rx="2" fill="#d8380f"/><rect x="100" y="6" width="14" height="10" fill="#c9c3ba"/><path d="M114 6 L136 11 L114 16 Z" fill="#e8d9bd"/><path d="M130 9.4 L146 11 L130 12.6 Z" fill="#17151a"/><rect x="18" y="9" width="50" height="2.4" rx="1.2" fill="#fff" fill-opacity=".45"/></svg></button>
-        <button type="button" class="sticker item" style="--w:128" data-fx="0.24" data-fy="0.84" data-rot="8" aria-label="Lipstick. Use arrow keys to move."><svg viewBox="0 0 130 36"><rect x="2" y="7" width="64" height="22" rx="4" fill="#d9a441"/><rect x="2" y="7" width="64" height="22" rx="4" fill="none" stroke="#b88628" stroke-width="2"/><rect x="66" y="9" width="8" height="18" fill="#a8a29a"/><rect x="74" y="10" width="20" height="16" fill="#17151a"/><path d="M94 10 H108 L124 15 Q128 18 124 22 L108 26 H94 Z" fill="#d1264b"/><path d="M100 13 H108 L120 16" stroke="#ff6b8b" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="10" y="12" width="40" height="3" rx="1.5" fill="#fff" fill-opacity=".5"/></svg></button>
-        <button type="button" class="sticker item" style="--w:108" data-fx="0.44" data-fy="0.82" data-rot="-6" aria-label="Tissue box. Use arrow keys to move."><svg viewBox="0 0 110 86"><rect x="2" y="12" width="106" height="72" rx="10" fill="#9ec5e8"/><rect x="2" y="12" width="106" height="72" rx="10" fill="none" stroke="#7aa8d1" stroke-width="2"/><g stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"><path d="M12 24 H24"/><path d="M12 72 H24"/><path d="M86 24 H98"/><path d="M86 72 H98"/></g><ellipse cx="55" cy="48" rx="34" ry="14" fill="#5c8bb5"/><path d="M30 46 C32 22 44 8 52 14 C56 4 70 6 70 20 C80 16 86 30 80 46 C70 52 40 52 30 46 Z" fill="#ffffff" stroke="#dfe5ea" stroke-width="2"/><path d="M46 30 C50 24 56 24 58 34 M62 28 C66 26 70 30 70 38" stroke="#dfe5ea" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
-        <button type="button" class="sticker item" style="--w:210" data-fx="0.66" data-fy="0.78" data-rot="2" aria-label="A woman sleeping on the table. Use arrow keys to move."><svg viewBox="0 0 210 130"><ellipse cx="104" cy="112" rx="96" ry="16" fill="#0b3fd1"/><path d="M12 112 Q104 92 196 112 L196 124 Q104 140 12 124 Z" fill="#0b3fd1"/><g stroke="#f4efe8" stroke-width="5"><path d="M30 106 V128"/><path d="M52 102 V130"/><path d="M74 100 V132"/><path d="M96 99 V134"/><path d="M118 99 V134"/><path d="M140 100 V132"/><path d="M162 102 V130"/><path d="M184 106 V128"/></g><rect x="22" y="56" width="166" height="32" rx="16" fill="#2b3a8c"/><g stroke="#f4efe8" stroke-width="4"><path d="M44 58 V86"/><path d="M68 56 V88"/><path d="M92 56 V88"/><path d="M116 56 V88"/><path d="M140 56 V88"/><path d="M164 58 V86"/></g><ellipse cx="22" cy="72" rx="12" ry="14" fill="#f0c2a2"/><ellipse cx="188" cy="72" rx="12" ry="14" fill="#f0c2a2"/><ellipse cx="104" cy="52" rx="44" ry="40" fill="#17151a"/><path d="M62 44 Q104 8 146 44" stroke="#3a3640" stroke-width="3" fill="none"/><ellipse cx="114" cy="66" rx="22" ry="16" fill="#f0c2a2"/><path d="M104 66 Q110 71 117 66" stroke="#17151a" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="124" cy="73" rx="6" ry="3.6" fill="#ffb4a2"/><g fill="#ff4a1c" font-family="Georgia,serif" font-style="italic" font-weight="700"><text x="158" y="30" font-size="18">z</text><text x="172" y="16" font-size="13">z</text></g></svg></button>
-        <p class="desk-hint" aria-hidden="true">Drag me around</p>
+    </div>
+  </section>
+
+  <section class="section paper" aria-labelledby="experience-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="experience-title">Work <em>experience.</em></h2>
+      </div>
+      <dl class="about-rows reveal">
+        <div>
+          <dt>Present</dt>
+          <dd><p><strong>Chayland Design, Product Designer</strong></p></dd>
+        </div>
+        <div>
+          <dt>Year to Year</dt>
+          <dd><p><strong>Placeholder company, Placeholder role</strong></p></dd>
+        </div>
+        <div>
+          <dt>Year to Year</dt>
+          <dd><p><strong>Placeholder company, Placeholder role</strong></p></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section dark" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="contact-title">Have something <em>in mind?</em></h2>
+        <p class="muted">Placeholder sentence inviting people to get in touch about a project or a conversation.</p>
+      </div>
+      <div class="btn-row reveal">
+        <a class="btn btn-light" href="contact.html">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
